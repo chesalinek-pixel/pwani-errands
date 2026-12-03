@@ -1,615 +1,434 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Viewport configuration for responsive mobile-first rendering -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0d9488" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <title>Pwani Errands</title>
-
-  <!-- Load Inter font family -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
+  <title>Pwani Errands — Coastal Dispatch & Commission Board</title>
   <style>
-    /* Global reset and coastal background styling */
+    :root {
+      --bg: #f0fdfa;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --teal: #0d9488;
+      --teal-dark: #0f766e;
+      --teal-soft: #ccfbf1;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --border: #cbd5e1;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
     * {
       box-sizing: border-box;
     }
 
     body {
-      font-family: 'Inter', Arial, sans-serif;
-      background-color: #f0f7f7;
       margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, #e6fffb 0%, var(--bg) 45%, #f8fafc 100%);
+      color: var(--text);
+      min-height: 100vh;
       padding: 16px;
-      color: #1e293b;
-      line-height: 1.45;
-      overflow-x: hidden;
     }
 
-    /* Main 480px mobile-first card container */
-    .app-container {
-      width: 100%;
-      max-width: 480px;
+    .app {
+      max-width: 680px;
       margin: 0 auto;
-      background: #ffffff;
-      padding: 20px;
-      border-radius: 16px;
-      box-shadow: 0 8px 24px rgba(13, 148, 136, 0.1);
-      border: 1px solid #e2e8f0;
     }
 
-    .header-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    h1 {
-      color: #0d9488;
-      margin: 0 0 4px;
-      font-size: 24px;
-      font-weight: 700;
-      border-radius: 8px;
-    }
-
-    .subtitle {
-      margin: 0 0 14px;
-      font-size: 14px;
-      color: #475569;
-    }
-
-    /* Non-intrusive cloud sync pill badge */
-    .sync-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: #f0fdfa;
-      color: #0f766e;
-      border: 1px solid #99f6e4;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .sync-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 999px;
-      background: #0d9488;
-    }
-
-    /* Form labels and inputs */
-    label {
-      display: block;
-      margin-top: 12px;
-      font-weight: 600;
-      font-size: 13px;
-      color: #334155;
-      border-radius: 6px;
-    }
-
-    select,
-    input,
-    textarea,
-    button {
-      width: 100%;
-      padding: 11px 12px;
-      margin-top: 5px;
-      border-radius: 10px;
-      border: 1px solid #cbd5e1;
-      font-size: 15px;
-      font-family: inherit;
-      background-color: #ffffff;
-      color: #0f172a;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
-    }
-
-    select:focus,
-    input:focus,
-    textarea:focus {
-      outline: none;
-      border-color: #0d9488;
-      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.16);
-    }
-
-    textarea {
-      resize: vertical;
-      min-height: 58px;
-    }
-
-    .primary-btn {
-      background-color: #0d9488;
+    header {
+      background: linear-gradient(135deg, var(--teal-dark), var(--teal));
       color: #ffffff;
-      border: none;
-      font-weight: 700;
-      margin-top: 16px;
-      padding: 12px 14px;
-      cursor: pointer;
-      border-radius: 10px;
+      padding: 18px 20px;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
     }
 
-    .primary-btn:hover {
-      background-color: #0f766e;
+    header h1 {
+      margin: 0 0 4px;
+      font-size: 1.4rem;
+      letter-spacing: -0.01em;
     }
 
-    .primary-btn:active {
-      transform: scale(0.99);
+    header p {
+      margin: 0;
+      font-size: 0.9rem;
+      opacity: 0.92;
     }
 
-    .divider {
-      margin: 22px 0;
-      border: none;
-      border-top: 1px solid #e2e8f0;
-    }
-
-    /* Active errands section header and summary stats */
-    .section-header {
+    .sync-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+      padding: 0 4px;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
-    .section-header h3 {
-      margin: 0;
-      font-size: 17px;
-      font-weight: 700;
-      color: #0f172a;
-      border-radius: 8px;
-    }
-
-    .clear-btn {
-      width: auto;
-      margin-top: 0;
-      padding: 7px 12px;
-      font-size: 12px;
-      font-weight: 600;
-      background: #f1f5f9;
-      color: #475569;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
-    .clear-btn:hover {
-      background: #e2e8f0;
-      color: #1e293b;
-    }
-
-    .stats-bar {
-      display: flex;
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      margin-top: 12px;
+      margin-bottom: 14px;
     }
 
-    .stat-box {
-      flex: 1;
-      background: #f0fdfa;
-      border: 1px solid #99f6e4;
-      border-radius: 10px;
-      padding: 10px;
-      text-align: center;
-    }
-
-    .stat-value {
-      font-size: 18px;
-      font-weight: 700;
-      color: #0f766e;
-      border-radius: 6px;
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: var(--shadow);
     }
 
     .stat-label {
-      font-size: 12px;
-      color: #475569;
-      margin-top: 2px;
-      border-radius: 6px;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 4px;
     }
 
-    /* Zone and status filter controls */
-    .filters {
-      display: flex;
+    .stat-value {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--teal-dark);
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .panel h2 {
+      margin: 0 0 12px;
+      font-size: 1rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-top: 12px;
     }
 
-    .filters select {
-      margin-top: 0;
-      font-size: 13px;
-      padding: 9px 10px;
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
       border-radius: 10px;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text);
     }
 
-    /* Errand cards and badges */
-    .errand-list {
+    input:focus, select:focus {
+      outline: 2px solid var(--teal);
+      border-color: var(--teal);
+    }
+
+    .fee-preview {
+      background: var(--teal-soft);
+      border: 1px solid #99f6e4;
+      color: #115e59;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      line-height: 1.45;
+      margin-top: 10px;
+    }
+
+    .primary-btn {
+      width: 100%;
       margin-top: 12px;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 10px;
+      background: var(--teal);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .primary-btn:hover {
+      background: var(--teal-dark);
+    }
+
+    .filters {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 10px;
+      align-items: end;
+      margin-bottom: 12px;
+    }
+
+    .secondary-btn {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
     .errand-card {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-left: 4px solid #0d9488;
-      padding: 13px;
-      margin-top: 12px;
-      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--teal);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
     }
 
     .errand-card.accepted {
-      border-left-color: #0284c7;
-      background: #f0f9ff;
+      border-left-color: var(--amber);
     }
 
     .errand-card.completed {
-      opacity: 0.78;
-      border-left-color: #64748b;
-      background: #f1f5f9;
+      border-left-color: var(--green);
+      opacity: 0.85;
     }
 
     .badge {
       display: inline-block;
-      background: #ccfbf1;
-      color: #0f766e;
-      padding: 3px 9px;
+      padding: 3px 8px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 0.72rem;
       font-weight: 700;
+      background: var(--teal-soft);
+      color: var(--teal-dark);
       margin-right: 6px;
     }
 
     .status-badge {
       display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
       background: #e2e8f0;
       color: #334155;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
     }
 
-    .task-text {
-      margin: 8px 0 4px;
-      font-weight: 600;
-      color: #0f172a;
-      word-break: break-word;
-      border-radius: 6px;
+    .accepted .status-badge {
+      background: var(--amber-soft);
+      color: #92400e;
+    }
+
+    .completed .status-badge {
+      background: var(--green-soft);
+      color: var(--green);
     }
 
     .meta-note {
-      font-size: 13px;
-      color: #475569;
       margin: 4px 0;
-      word-break: break-word;
-      border-radius: 6px;
+      font-size: 0.84rem;
+      color: var(--muted);
     }
 
-    .fee-text {
-      font-size: 13px;
-      color: #0f172a;
-      display: inline-block;
-      margin-top: 2px;
-      border-radius: 6px;
+    .money-line {
+      margin: 6px 0 2px;
+      font-size: 0.88rem;
     }
 
-    /* Action button row on each errand card */
     .actions {
       display: flex;
+      flex-wrap: wrap;
       gap: 6px;
       margin-top: 10px;
-      flex-wrap: wrap;
     }
 
     .action-btn {
-      width: auto;
-      flex: 1 1 auto;
-      min-width: 66px;
-      padding: 8px 9px;
-      font-size: 12px;
-      font-weight: 700;
-      margin-top: 0;
-      cursor: pointer;
-      border: none;
+      padding: 7px 10px;
       border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
     .accept-btn {
-      background-color: #0d9488;
-      color: #ffffff;
-    }
-
-    .accept-btn:hover {
-      background-color: #0f766e;
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #fff;
     }
 
     .wa-btn {
-      background-color: #16a34a;
-      color: #ffffff;
+      background: #dcfce7;
+      border-color: #86efac;
+      color: #166534;
     }
 
-    .wa-btn:hover {
-      background-color: #15803d;
-    }
-
-    .copy-btn {
-      background-color: #f59e0b;
-      color: #ffffff;
-    }
-
-    .copy-btn:hover {
-      background-color: #d97706;
+    .call-btn {
+      background: #eff6ff;
+      border-color: #93c5fd;
+      color: #1d4ed8;
     }
 
     .icon-btn {
-      background-color: #e2e8f0;
-      color: #334155;
-      flex: 0 0 auto;
-      min-width: 38px;
-      padding: 8px 10px;
+      padding: 7px 9px;
     }
 
-    .icon-btn:hover {
-      background-color: #cbd5e1;
-    }
-
-    .empty-state {
-      color: #64748b;
-      font-size: 14px;
-      padding: 12px;
-      background: #f8fafc;
-      border-radius: 10px;
-      border: 1px dashed #cbd5e1;
-      text-align: center;
-    }
-
-    /* Gentle non-blocking banner notice */
-    .notice-banner {
-      display: none;
-      margin-top: 10px;
-      padding: 9px 12px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 500;
-      background: #fef3c7;
-      color: #92400e;
-      border: 1px solid #fde68a;
-    }
-
-    .notice-banner.visible {
-      display: block;
-    }
-
-    /* Custom dialog modal for rider entry, editing, and confirmation */
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.5);
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 50;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-card {
-      width: 100%;
-      max-width: 400px;
-      background: #ffffff;
-      border-radius: 14px;
-      padding: 18px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
-      border: 1px solid #e2e8f0;
-    }
-
-    .modal-title {
-      margin: 0 0 8px;
-      font-size: 16px;
-      font-weight: 700;
-      color: #0f172a;
-      border-radius: 6px;
-    }
-
-    .modal-desc {
-      margin: 0 0 12px;
-      font-size: 13px;
-      color: #475569;
-      border-radius: 6px;
-    }
-
-    .modal-actions {
-      display: flex;
-      gap: 8px;
-      margin-top: 14px;
-      justify-content: flex-end;
-    }
-
-    .btn-secondary {
-      width: auto;
-      margin-top: 0;
-      padding: 9px 14px;
-      font-size: 13px;
-      font-weight: 600;
-      background: #f1f5f9;
-      color: #334155;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
-    .btn-confirm {
-      width: auto;
-      margin-top: 0;
-      padding: 9px 14px;
-      font-size: 13px;
-      font-weight: 700;
-      background: #0d9488;
-      color: #ffffff;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
-    @media (max-width: 380px) {
-      .app-container {
-        padding: 15px;
+    @media (max-width: 560px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
       }
-
-      .filters {
-        flex-direction: column;
-        gap: 8px;
+      .form-grid, .filters {
+        grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
 <body>
+  <div class="app">
+    <header>
+      <h1>🌴 Pwani Errands</h1>
+      <p>Coastal errand board with rider payout + platform commission clarity</p>
+    </header>
 
-  <main class="app-container">
-    <!-- App Header & Sync Status -->
-    <div class="header-row">
-      <div>
-        <h1>🌴 Pwani Errands</h1>
-        <p class="subtitle">Post and dispatch quick errands along the Coast.</p>
-      </div>
-      <div class="sync-pill" id="sync-status" title="Cloud synchronization status">
-        <span class="sync-dot"></span>
-        <span id="sync-label">Live Sync</span>
-      </div>
+    <div class="sync-bar">
+      <span id="sync-status">Syncing with Supabase...</span>
+      <button class="secondary-btn" onclick="fetchErrands({ background: false })" style="padding: 5px 10px; font-size: 0.76rem;">Refresh Now</button>
     </div>
 
-    <!-- Non-blocking status notice banner -->
-    <div id="notice-banner" class="notice-banner" role="status" aria-live="polite"></div>
-
-    <!-- Errand Posting Form -->
-    <label for="zone">Coastal Area / Zone</label>
-    <select id="zone">
-      <option value="Diani / Ukunda">Diani / Ukunda</option>
-      <option value="Likoni">Likoni</option>
-      <option value="Mombasa CBD">Mombasa CBD</option>
-      <option value="Nyali / Bamburi">Nyali / Bamburi</option>
-      <option value="Mtwapa">Mtwapa</option>
-      <option value="Kilifi">Kilifi</option>
-      <option value="Malindi">Malindi</option>
-    </select>
-
-    <label for="task">What do you need done?</label>
-    <textarea id="task" rows="2" placeholder="e.g., Pick up parcel from stage and drop at residence"></textarea>
-
-    <label for="route">Pickup / Drop-off or Landmark (Optional)</label>
-    <input type="text" id="route" placeholder="e.g., Rubis stage to Ukunda main road" />
-
-    <label for="fee">Errand Fee (KES)</label>
-    <input type="number" id="fee" min="1" step="1" placeholder="e.g., 250" />
-
-    <button type="button" class="primary-btn" id="post-errand-btn" onclick="postErrand()">Post Errand</button>
-
-    <hr class="divider" />
-
-    <!-- Active Errands Header, Summary Metrics & Filters -->
-    <div class="section-header">
-      <h3>Active Errands</h3>
-      <button type="button" class="clear-btn" onclick="clearCompleted()">Clear Done</button>
-    </div>
-
-    <div class="stats-bar">
-      <div class="stat-box">
-        <div class="stat-value" id="open-count">0</div>
+    <div class="stats-grid">
+      <div class="stat-card">
         <div class="stat-label">Open Errands</div>
+        <div class="stat-value" id="open-count">0</div>
       </div>
-      <div class="stat-box">
+      <div class="stat-card">
+        <div class="stat-label">Open Total to Collect</div>
         <div class="stat-value" id="open-total">KES 0</div>
-        <div class="stat-label">Open Offers</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Your Est. Commission</div>
+        <div class="stat-value" id="commission-total">KES 0</div>
       </div>
     </div>
+
+    <section class="panel">
+      <h2>Post New Errand</h2>
+      <div class="form-grid">
+        <div>
+          <label for="zone">Coastal Zone</label>
+          <select id="zone">
+            <option value="Diani / Ukunda">Diani / Ukunda</option>
+            <option value="Likoni">Likoni</option>
+            <option value="Mombasa CBD">Mombasa CBD</option>
+            <option value="Nyali / Bamburi">Nyali / Bamburi</option>
+            <option value="Mtwapa">Mtwapa</option>
+            <option value="Kilifi">Kilifi</option>
+            <option value="Malindi">Malindi</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="fee">Rider Offer (KES)</label>
+          <input id="fee" type="number" min="1" placeholder="e.g. 250" oninput="updateFeePreview()" />
+        </div>
+
+        <div>
+          <label for="platform-fee">Your Platform Fee (KES)</label>
+          <input id="platform-fee" type="number" min="0" value="40" oninput="updateFeePreview()" />
+        </div>
+
+        <div>
+          <label for="rider-phone">Rider Phone (Optional)</label>
+          <input id="rider-phone" type="tel" placeholder="e.g. 0712345678" />
+        </div>
+
+        <div class="full">
+          <label for="task">Errand Task</label>
+          <input id="task" type="text" placeholder="e.g. Pick up parcel & deliver to Galu junction" />
+        </div>
+
+        <div class="full">
+          <label for="route">Pickup / Drop-off Landmark (Optional)</label>
+          <input id="route" type="text" placeholder="e.g. Near Co-op Bank Ukunda → Diani Beach Rd" />
+        </div>
+      </div>
+
+      <div class="fee-preview" id="fee-preview">
+        Customer pays: <strong>KES 40</strong> total (Rider: <strong>KES 0</strong> + Your Fee: <strong>KES 40</strong>)
+      </div>
+
+      <button class="primary-btn" onclick="postErrand()">+ Post Errand</button>
+    </section>
 
     <div class="filters">
-      <select id="filter-zone" aria-label="Filter by coastal zone" onchange="renderErrands()">
-        <option value="ALL">All Zones</option>
-        <option value="Diani / Ukunda">Diani / Ukunda</option>
-        <option value="Likoni">Likoni</option>
-        <option value="Mombasa CBD">Mombasa CBD</option>
-        <option value="Nyali / Bamburi">Nyali / Bamburi</option>
-        <option value="Mtwapa">Mtwapa</option>
-        <option value="Kilifi">Kilifi</option>
-        <option value="Malindi">Malindi</option>
-      </select>
-
-      <select id="filter-status" aria-label="Filter by errand status" onchange="renderErrands()">
-        <option value="ALL">All Statuses</option>
-        <option value="Open">Open</option>
-        <option value="Accepted">Accepted</option>
-        <option value="Completed">Completed</option>
-      </select>
-    </div>
-
-    <!-- Errands Feed Container -->
-    <div id="errand-list" class="errand-list"></div>
-  </main>
-
-  <!-- Custom Modal Dialog for Rider Name, Edit Errand & Clear Done Confirmation -->
-  <div id="app-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-card">
-      <h4 id="modal-title" class="modal-title">Action Required</h4>
-      <p id="modal-desc" class="modal-desc"></p>
-      <div id="modal-fields"></div>
-      <div class="modal-actions">
-        <button type="button" class="btn-secondary" id="modal-cancel-btn">Cancel</button>
-        <button type="button" class="btn-confirm" id="modal-ok-btn">Confirm</button>
+      <div>
+        <label for="filter-zone">Filter Zone</label>
+        <select id="filter-zone" onchange="renderErrands()">
+          <option value="ALL">All Coastal Zones</option>
+          <option value="Diani / Ukunda">Diani / Ukunda</option>
+          <option value="Likoni">Likoni</option>
+          <option value="Mombasa CBD">Mombasa CBD</option>
+          <option value="Nyali / Bamburi">Nyali / Bamburi</option>
+          <option value="Mtwapa">Mtwapa</option>
+          <option value="Kilifi">Kilifi</option>
+          <option value="Malindi">Malindi</option>
+        </select>
       </div>
+
+      <div>
+        <label for="filter-status">Filter Status</label>
+        <select id="filter-status" onchange="renderErrands()">
+          <option value="ALL">All Statuses</option>
+          <option value="Open">Open</option>
+          <option value="Accepted">Accepted</option>
+          <option value="Completed">Completed</option>
+        </select>
+      </div>
+
+      <button class="secondary-btn" onclick="clearCompleted()">Clear Done</button>
     </div>
+
+    <div id="errand-list"></div>
   </div>
 
   <script>
-    /**
-     * Supabase REST & Local Storage Configuration
-     */
     const SUPABASE_URL = "https://cwbcsdbhxjfnpoagunkk.supabase.co";
     const SUPABASE_ANON_KEY = "Sb_publishable_hN8A8Cz76duWKtj8mg7Orw_MA6a3Nmq";
     const TABLE_ENDPOINT = `${SUPABASE_URL}/rest/v1/errands`;
     const STORAGE_KEY = "pwani_errands_v1";
     const AUTO_REFRESH_MS = 8000;
 
-    let errands = loadLocalErrands();
+    let errands = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
     let isSyncing = false;
-    let isDialogActive = false;
+    let isPromptOpen = false;
     let refreshTimer = null;
-    let noticeTimer = null;
 
-    /**
-     * Safely reads cached errands from localStorage.
-     */
-    function loadLocalErrands() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        const parsed = raw ? JSON.parse(raw) : [];
-        return Array.isArray(parsed) ? parsed : [];
-      } catch (err) {
-        console.error("Failed to read localStorage errands:", err);
-        return [];
-      }
-    }
-
-    /**
-     * Safely persists errands array to localStorage as offline/sandbox fallback.
-     */
-    function saveLocalErrands(items) {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-      } catch (err) {
-        console.error("Failed to write localStorage errands:", err);
-      }
-    }
-
-    /**
-     * Builds required Supabase REST API headers.
-     */
     function sbHeaders(extra = {}) {
       return {
         "apikey": SUPABASE_ANON_KEY,
@@ -619,258 +438,126 @@
       };
     }
 
-    /**
-     * Verifies Supabase configuration is present.
-     */
     function hasSupabaseConfig() {
-      return Boolean(SUPABASE_URL && SUPABASE_ANON_KEY && TABLE_ENDPOINT);
+      return Boolean(
+        SUPABASE_URL &&
+        SUPABASE_ANON_KEY &&
+        SUPABASE_ANON_KEY !== "YOUR_PUBLISHABLE_OR_ANON_KEY_HERE"
+      );
     }
 
-    /**
-     * Displays a non-blocking banner message inside the app container.
-     */
-    function showNotice(message, isError = false) {
-      const banner = document.getElementById("notice-banner");
-      if (!banner) return;
-      banner.textContent = message;
-      banner.style.backgroundColor = isError ? "#fee2e2" : "#fef3c7";
-      banner.style.color = isError ? "#991b1b" : "#92400e";
-      banner.style.borderColor = isError ? "#fca5a5" : "#fde68a";
-      banner.classList.add("visible");
-
-      if (noticeTimer) clearTimeout(noticeTimer);
-      noticeTimer = setTimeout(() => {
-        banner.classList.remove("visible");
-      }, 4200);
-    }
-
-    /**
-     * Updates the top-right sync indicator badge.
-     */
-    function setSyncStatus(label, mode = "live") {
-      const labelEl = document.getElementById("sync-label");
-      const dotEl = document.querySelector(".sync-dot");
-      if (labelEl) labelEl.textContent = label;
-      if (dotEl) {
-        if (mode === "paused") dotEl.style.backgroundColor = "#f59e0b";
-        else if (mode === "offline") dotEl.style.backgroundColor = "#ef4444";
-        else dotEl.style.backgroundColor = "#0d9488";
-      }
-    }
-
-    /**
-     * Checks if the user is actively interacting with an input, textarea, or select element.
-     */
-    function isInputFocused() {
+    function isUserTyping() {
       const active = document.activeElement;
       if (!active) return false;
       const tag = active.tagName;
       return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
     }
 
-    /**
-     * Presents a custom modal dialog (avoids native popup blockers in restricted sandboxes).
-     */
-    function runDialog({ title, description = "", fields = [], confirmText = "Confirm", showCancel = true }) {
-      return new Promise(resolve => {
-        const backdrop = document.getElementById("app-modal");
-        const titleEl = document.getElementById("modal-title");
-        const descEl = document.getElementById("modal-desc");
-        const fieldsEl = document.getElementById("modal-fields");
-        const okBtn = document.getElementById("modal-ok-btn");
-        const cancelBtn = document.getElementById("modal-cancel-btn");
-
-        if (!backdrop || !titleEl || !descEl || !fieldsEl || !okBtn || !cancelBtn) {
-          resolve(null);
-          return;
-        }
-
-        isDialogActive = true;
-        setSyncStatus("Paused", "paused");
-
-        titleEl.textContent = title;
-        descEl.textContent = description;
-        descEl.style.display = description ? "block" : "none";
-        okBtn.textContent = confirmText;
-        cancelBtn.style.display = showCancel ? "inline-block" : "none";
-        fieldsEl.innerHTML = "";
-
-        const inputs = {};
-        fields.forEach(field => {
-          const container = document.createElement("div");
-          const label = document.createElement("label");
-          label.textContent = field.label;
-          label.setAttribute("for", `dialog-input-${field.name}`);
-
-          const input = document.createElement("input");
-          input.id = `dialog-input-${field.name}`;
-          input.type = field.type || "text";
-          input.value = field.value !== undefined ? String(field.value) : "";
-          input.placeholder = field.placeholder || "";
-
-          container.appendChild(label);
-          container.appendChild(input);
-          fieldsEl.appendChild(container);
-          inputs[field.name] = input;
-        });
-
-        backdrop.classList.add("open");
-
-        if (fields.length > 0 && inputs[fields[0].name]) {
-          setTimeout(() => inputs[fields[0].name].focus(), 20);
-        }
-
-        function finish(result) {
-          backdrop.classList.remove("open");
-          okBtn.removeEventListener("click", handleConfirm);
-          cancelBtn.removeEventListener("click", handleCancel);
-          backdrop.removeEventListener("click", handleBackdrop);
-          document.removeEventListener("keydown", handleKey);
-          isDialogActive = false;
-          setSyncStatus("Live Sync", "live");
-          resolve(result);
-        }
-
-        function handleConfirm() {
-          if (fields.length === 0) {
-            finish(true);
-            return;
-          }
-          const output = {};
-          fields.forEach(f => {
-            output[f.name] = inputs[f.name].value;
-          });
-          finish(output);
-        }
-
-        function handleCancel() {
-          finish(null);
-        }
-
-        function handleBackdrop(e) {
-          if (e.target === backdrop) {
-            finish(null);
-          }
-        }
-
-        function handleKey(e) {
-          if (e.key === "Escape") {
-            finish(null);
-          } else if (e.key === "Enter" && fields.length > 0) {
-            e.preventDefault();
-            handleConfirm();
-          }
-        }
-
-        okBtn.addEventListener("click", handleConfirm);
-        cancelBtn.addEventListener("click", handleCancel);
-        backdrop.addEventListener("click", handleBackdrop);
-        document.addEventListener("keydown", handleKey);
-      });
+    function normalizePhone(rawPhone) {
+      if (!rawPhone) return "";
+      const digits = String(rawPhone).replace(/[^\d]/g, "");
+      if (!digits) return "";
+      if (digits.startsWith("0") && digits.length === 10) {
+        return "254" + digits.slice(1);
+      }
+      if (digits.length === 9 && (digits.startsWith("7") || digits.startsWith("1"))) {
+        return "254" + digits;
+      }
+      return digits;
     }
 
-    /**
-     * Escapes HTML characters for safe dynamic rendering.
-     */
-    function escapeHtml(value) {
-      return String(value || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
+    function updateFeePreview() {
+      const riderFee = Math.max(0, Number(document.getElementById("fee").value || 0));
+      const platformFee = Math.max(0, Number(document.getElementById("platform-fee").value || 0));
+      const total = riderFee + platformFee;
+
+      document.getElementById("fee-preview").innerHTML =
+        `Customer pays: <strong>KES ${total.toLocaleString()}</strong> ` +
+        `(Rider: <strong>KES ${riderFee.toLocaleString()}</strong> + Your Fee: <strong>KES ${platformFee.toLocaleString()}</strong>)`;
     }
 
-    /**
-     * Fetches latest errands ordered by id descending and updates UI only when changed.
-     */
+    function setSyncStatus(text) {
+      const el = document.getElementById("sync-status");
+      if (el) el.textContent = text;
+    }
+
     async function fetchErrands(options = { background: false }) {
       if (!hasSupabaseConfig()) {
         renderErrands();
+        setSyncStatus("Local storage mode");
         return;
       }
 
       if (isSyncing) return;
-
-      if (options.background && (document.hidden || isDialogActive || isInputFocused())) {
-        setSyncStatus("Paused", "paused");
+      if (options.background && (document.hidden || isPromptOpen || isUserTyping())) {
         return;
       }
 
       isSyncing = true;
       try {
-        const response = await fetch(`${TABLE_ENDPOINT}?order=id.desc`, {
+        const res = await fetch(`${TABLE_ENDPOINT}?order=id.desc`, {
           headers: sbHeaders()
         });
-        if (!response.ok) {
-          throw new Error(`Supabase GET failed (${response.status})`);
-        }
+        if (!res.ok) throw new Error("Failed to load errands");
+        const data = await res.json();
 
-        const data = await response.json();
-        if (!Array.isArray(data)) {
-          throw new Error("Invalid errands response format");
-        }
-
-        const nextJson = JSON.stringify(data);
-        const currentJson = JSON.stringify(errands);
-
-        if (nextJson !== currentJson) {
+        const serialized = JSON.stringify(data);
+        if (serialized !== JSON.stringify(errands)) {
           errands = data;
-          saveLocalErrands(errands);
+          localStorage.setItem(STORAGE_KEY, serialized);
           renderErrands();
         } else if (!options.background) {
           renderErrands();
         }
-
-        setSyncStatus("Live Sync", "live");
+        setSyncStatus("Live cloud sync active");
       } catch (err) {
-        console.warn("Cloud sync unavailable, using local cache:", err);
-        setSyncStatus("Local Mode", "offline");
-        if (!options.background) {
-          renderErrands();
-        }
+        console.error(err);
+        setSyncStatus("Showing saved cache (offline/sync retry)");
+        if (!options.background) renderErrands();
       } finally {
         isSyncing = false;
       }
     }
 
-    /**
-     * Creates and posts a new errand to local storage and Supabase.
-     */
     async function postErrand() {
-      const zoneEl = document.getElementById("zone");
-      const taskEl = document.getElementById("task");
-      const routeEl = document.getElementById("route");
-      const feeEl = document.getElementById("fee");
+      const zone = document.getElementById("zone").value;
+      const task = document.getElementById("task").value.trim();
+      const route = document.getElementById("route").value.trim();
+      const fee = document.getElementById("fee").value.trim();
+      const platformFeeVal = document.getElementById("platform-fee").value.trim();
+      const riderPhone = document.getElementById("rider-phone").value.trim();
 
-      const zone = zoneEl ? zoneEl.value : "Diani / Ukunda";
-      const task = taskEl ? taskEl.value.trim() : "";
-      const route = routeEl ? routeEl.value.trim() : "";
-      const feeRaw = feeEl ? feeEl.value.trim() : "";
-      const feeValue = Number(feeRaw);
-
-      if (!task || !feeRaw || Number.isNaN(feeValue) || feeValue <= 0) {
-        showNotice("Please enter both errand details and a valid fee in KES.", true);
+      if (!task || !fee || Number(fee) <= 0) {
+        isPromptOpen = true;
+        alert("Please enter both the errand task and a valid rider offer (KES).");
+        isPromptOpen = false;
         return;
       }
+
+      const riderFeeNum = Number(fee);
+      const platformFeeNum = platformFeeVal === "" ? 40 : Math.max(0, Number(platformFeeVal));
 
       const newErrand = {
         id: Date.now(),
         zone,
         task,
         route,
-        fee: Math.round(feeValue),
+        fee: riderFeeNum,
+        platform_fee: platformFeeNum,
+        rider_phone: riderPhone,
         status: "Open",
         rider: ""
       };
 
       errands.unshift(newErrand);
-      saveLocalErrands(errands);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(errands));
       renderErrands();
 
-      if (taskEl) taskEl.value = "";
-      if (routeEl) routeEl.value = "";
-      if (feeEl) feeEl.value = "";
+      document.getElementById("task").value = "";
+      document.getElementById("route").value = "";
+      document.getElementById("fee").value = "";
+      document.getElementById("rider-phone").value = "";
+      updateFeePreview();
 
       if (hasSupabaseConfig()) {
         isSyncing = true;
@@ -880,12 +567,23 @@
             headers: sbHeaders({ "Prefer": "return=minimal" }),
             body: JSON.stringify(newErrand)
           });
-          if (!res.ok) throw new Error(`Supabase POST failed (${res.status})`);
-          setSyncStatus("Live Sync", "live");
-        } catch (err) {
-          console.warn("Could not post errand to Supabase:", err);
-          setSyncStatus("Local Mode", "offline");
-          showNotice("Saved locally. Cloud sync will retry shortly.");
+          if (!res.ok) {
+            // Fallback if optional columns haven't been added in Supabase yet
+            const fallbackPayload = {
+              id: newErrand.id,
+              zone: newErrand.zone,
+              task: newErrand.task,
+              route: newErrand.route,
+              fee: newErrand.fee,
+              status: newErrand.status,
+              rider: newErrand.rider
+            };
+            await fetch(TABLE_ENDPOINT, {
+              method: "POST",
+              headers: sbHeaders({ "Prefer": "return=minimal" }),
+              body: JSON.stringify(fallbackPayload)
+            });
+          }
         } finally {
           isSyncing = false;
         }
@@ -893,335 +591,268 @@
       }
     }
 
-    /**
-     * Cycles status: Open -> Accepted -> Completed -> Open.
-     */
     async function cycleStatus(id) {
-      const statuses = ["Open", "Accepted", "Completed"];
-      const existing = errands.find(item => item.id === id);
-      if (!existing) return;
+      const order = ["Open", "Accepted", "Completed"];
+      let updatedItem = null;
 
-      const nextStatus = statuses[(statuses.indexOf(existing.status) + 1) % statuses.length];
-      let riderName = existing.rider || "";
-
-      if (nextStatus === "Accepted" && !riderName) {
-        const entered = await runDialog({
-          title: "Accept Errand",
-          description: "Enter rider or runner name (optional):",
-          fields: [
-            {
-              name: "rider",
-              label: "Rider / Runner Name",
-              placeholder: "e.g., Bakari Rider",
-              value: ""
-            }
-          ],
-          confirmText: "Accept Errand"
-        });
-        if (entered === null) return;
-        riderName = (entered.rider || "").trim();
-      }
-
-      let updated = null;
       errands = errands.map(item => {
         if (item.id !== id) return item;
-        updated = { ...item, status: nextStatus, rider: riderName };
-        return updated;
+        const nextIndex = (order.indexOf(item.status) + 1) % order.length;
+        const nextStatus = order[nextIndex];
+        let rider = item.rider || "";
+        let riderPhone = item.rider_phone || "";
+
+        if (nextStatus === "Accepted") {
+          if (!rider) {
+            isPromptOpen = true;
+            const entered = prompt("Enter rider/runner name (optional):");
+            isPromptOpen = false;
+            rider = entered ? entered.trim() : "";
+          }
+          if (!riderPhone) {
+            isPromptOpen = true;
+            const enteredPhone = prompt("Enter rider phone number for WhatsApp/call (optional):");
+            isPromptOpen = false;
+            riderPhone = enteredPhone ? enteredPhone.trim() : "";
+          }
+        }
+
+        updatedItem = { ...item, status: nextStatus, rider, rider_phone: riderPhone };
+        return updatedItem;
       });
 
-      saveLocalErrands(errands);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(errands));
       renderErrands();
 
-      if (updated && hasSupabaseConfig()) {
+      if (updatedItem && hasSupabaseConfig()) {
         isSyncing = true;
         try {
-          const res = await fetch(`${TABLE_ENDPOINT}?id=eq.${encodeURIComponent(id)}`, {
+          await fetch(`${TABLE_ENDPOINT}?id=eq.${id}`, {
             method: "PATCH",
             headers: sbHeaders({ "Prefer": "return=minimal" }),
             body: JSON.stringify({
-              status: updated.status,
-              rider: updated.rider
+              status: updatedItem.status,
+              rider: updatedItem.rider,
+              rider_phone: updatedItem.rider_phone
             })
           });
-          if (!res.ok) throw new Error(`Supabase PATCH status failed (${res.status})`);
-          setSyncStatus("Live Sync", "live");
-        } catch (err) {
-          console.warn("Failed to patch status in Supabase:", err);
-          setSyncStatus("Local Mode", "offline");
-          showNotice("Status saved locally; cloud sync pending.");
         } finally {
           isSyncing = false;
         }
       }
     }
 
-    /**
-     * Edits task description, route/landmark, and KES fee via custom modal.
-     */
     async function editErrand(id) {
       const item = errands.find(e => e.id === id);
       if (!item) return;
 
-      const result = await runDialog({
-        title: "Edit Errand",
-        description: "Update the errand details, landmark, or KES fee.",
-        fields: [
-          {
-            name: "task",
-            label: "Errand Description",
-            value: item.task,
-            placeholder: "What needs to be done?"
-          },
-          {
-            name: "route",
-            label: "Pickup / Drop-off Landmark",
-            value: item.route || "",
-            placeholder: "Optional landmark or route"
-          },
-          {
-            name: "fee",
-            label: "Errand Fee (KES)",
-            type: "number",
-            value: item.fee,
-            placeholder: "e.g., 250"
-          }
-        ],
-        confirmText: "Save Changes"
-      });
-
-      if (!result) return;
-
-      const taskText = (result.task || "").trim() || item.task;
-      const routeText = (result.route || "").trim();
-      const feeNum = Number(result.fee);
-
-      if (Number.isNaN(feeNum) || feeNum <= 0) {
-        showNotice("Please enter a valid fee greater than 0 KES.", true);
+      isPromptOpen = true;
+      const newTask = prompt("Edit errand description:", item.task);
+      if (newTask === null) {
+        isPromptOpen = false;
         return;
       }
 
-      const patchPayload = {
-        task: taskText,
-        route: routeText,
-        fee: Math.round(feeNum)
+      const newRoute = prompt("Edit pickup/drop-off landmark:", item.route || "");
+      if (newRoute === null) {
+        isPromptOpen = false;
+        return;
+      }
+
+      const newFee = prompt("Edit rider offer (KES):", item.fee);
+      if (newFee === null || isNaN(Number(newFee)) || Number(newFee) <= 0) {
+        isPromptOpen = false;
+        return;
+      }
+
+      const currentPlatformFee = Number(item.platform_fee ?? 40);
+      const newPlatformFee = prompt("Edit your platform fee (KES):", currentPlatformFee);
+      if (newPlatformFee === null || isNaN(Number(newPlatformFee)) || Number(newPlatformFee) < 0) {
+        isPromptOpen = false;
+        return;
+      }
+
+      const newPhone = prompt("Edit rider phone number:", item.rider_phone || "");
+      isPromptOpen = false;
+      if (newPhone === null) return;
+
+      const patchData = {
+        task: newTask.trim() || item.task,
+        route: newRoute.trim(),
+        fee: Number(newFee),
+        platform_fee: Number(newPlatformFee),
+        rider_phone: newPhone.trim()
       };
 
-      errands = errands.map(e => (e.id === id ? { ...e, ...patchPayload } : e));
-      saveLocalErrands(errands);
+      errands = errands.map(e => (e.id === id ? { ...e, ...patchData } : e));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(errands));
       renderErrands();
 
       if (hasSupabaseConfig()) {
         isSyncing = true;
         try {
-          const res = await fetch(`${TABLE_ENDPOINT}?id=eq.${encodeURIComponent(id)}`, {
+          await fetch(`${TABLE_ENDPOINT}?id=eq.${id}`, {
             method: "PATCH",
             headers: sbHeaders({ "Prefer": "return=minimal" }),
-            body: JSON.stringify(patchPayload)
+            body: JSON.stringify(patchData)
           });
-          if (!res.ok) throw new Error(`Supabase PATCH edit failed (${res.status})`);
-          setSyncStatus("Live Sync", "live");
-        } catch (err) {
-          console.warn("Failed to patch edit in Supabase:", err);
-          setSyncStatus("Local Mode", "offline");
-          showNotice("Updated locally; cloud sync pending.");
         } finally {
           isSyncing = false;
         }
       }
     }
 
-    /**
-     * Clears all Completed errands locally and on Supabase.
-     */
     async function clearCompleted() {
-      const hasCompleted = errands.some(item => item.status === "Completed");
-      if (!hasCompleted) {
-        showNotice("No completed errands to clear.");
+      const hasDone = errands.some(item => item.status === "Completed");
+      if (!hasDone) {
+        isPromptOpen = true;
+        alert("No completed errands to clear.");
+        isPromptOpen = false;
         return;
       }
 
-      const confirmed = await runDialog({
-        title: "Clear Completed Errands",
-        description: "Delete all errands marked as Completed?",
-        confirmText: "Clear Done"
-      });
+      isPromptOpen = true;
+      const confirmed = confirm("Clear all completed errands?");
+      isPromptOpen = false;
 
-      if (!confirmed) return;
+      if (confirmed) {
+        errands = errands.filter(item => item.status !== "Completed");
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(errands));
+        renderErrands();
 
-      errands = errands.filter(item => item.status !== "Completed");
-      saveLocalErrands(errands);
-      renderErrands();
-
-      if (hasSupabaseConfig()) {
-        isSyncing = true;
-        try {
-          const res = await fetch(`${TABLE_ENDPOINT}?status=eq.Completed`, {
-            method: "DELETE",
-            headers: sbHeaders({ "Prefer": "return=minimal" })
-          });
-          if (!res.ok) throw new Error(`Supabase DELETE completed failed (${res.status})`);
-          setSyncStatus("Live Sync", "live");
-        } catch (err) {
-          console.warn("Failed to delete completed errands in Supabase:", err);
-          setSyncStatus("Local Mode", "offline");
-          showNotice("Cleared locally; cloud sync pending.");
-        } finally {
-          isSyncing = false;
+        if (hasSupabaseConfig()) {
+          isSyncing = true;
+          try {
+            await fetch(`${TABLE_ENDPOINT}?status=eq.Completed`, {
+              method: "DELETE",
+              headers: sbHeaders({ "Prefer": "return=minimal" })
+            });
+          } finally {
+            isSyncing = false;
+          }
         }
       }
     }
 
-    /**
-     * Formats errand information for sharing via WhatsApp or clipboard.
-     */
     function formatErrandText(item) {
-      const lines = [
-        "🌴 *Pwani Errands*",
+      const riderFee = Number(item.fee || 0);
+      const platformFee = Number(item.platform_fee ?? 40);
+      const total = riderFee + platformFee;
+
+      let lines = [
+        `🌴 *Pwani Errands*`,
         `*Zone:* ${item.zone}`,
         `*Task:* ${item.task}`
       ];
       if (item.route) lines.push(`*Route/Landmark:* ${item.route}`);
-      lines.push(`*Offer:* KES ${Number(item.fee || 0).toLocaleString()}`);
+      lines.push(`*Rider Offer:* KES ${riderFee.toLocaleString()}`);
+      lines.push(`*Platform Fee:* KES ${platformFee.toLocaleString()}`);
+      lines.push(`*Total to Pay:* KES ${total.toLocaleString()}`);
       lines.push(`*Status:* ${item.status}`);
-      if (item.rider) lines.push(`*Rider:* ${item.rider}`);
+      if (item.rider) lines.push(`*Rider:* ${item.rider}${item.rider_phone ? ` (${item.rider_phone})` : ""}`);
       return lines.join("\n");
     }
 
-    /**
-     * Opens WhatsApp share link safely (handles restricted sandbox popups gracefully).
-     */
     function shareWhatsApp(id) {
       const item = errands.find(e => e.id === id);
       if (!item) return;
-      const shareUrl = `https://wa.me/?text=${encodeURIComponent(formatErrandText(item))}`;
-      try {
-        const opened = window.open(shareUrl, "_blank", "noopener,noreferrer");
-        if (!opened) {
-          showNotice("Popup blocked in preview. Use Copy to share errand text.");
-        }
-      } catch (err) {
-        console.warn("WhatsApp popup blocked:", err);
-        showNotice("External link restricted in preview. Use Copy instead.");
-      }
+      const waPhone = normalizePhone(item.rider_phone);
+      const encodedText = encodeURIComponent(formatErrandText(item));
+      const url = waPhone
+        ? `https://wa.me/${waPhone}?text=${encodedText}`
+        : `https://wa.me/?text=${encodedText}`;
+      window.open(url, "_blank");
     }
 
-    /**
-     * Copies formatted errand text to clipboard with execCommand fallback.
-     */
     function copyErrand(id) {
       const item = errands.find(e => e.id === id);
       if (!item) return;
       const plainText = formatErrandText(item).replace(/\*/g, "");
-
-      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-        navigator.clipboard.writeText(plainText)
-          .then(() => showNotice("Errand details copied to clipboard."))
-          .catch(() => fallbackCopyToClipboard(plainText));
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(plainText).then(() => {
+          isPromptOpen = true;
+          alert("Errand details copied!");
+          isPromptOpen = false;
+        }).catch(() => {
+          isPromptOpen = true;
+          prompt("Copy errand details:", plainText);
+          isPromptOpen = false;
+        });
       } else {
-        fallbackCopyToClipboard(plainText);
+        isPromptOpen = true;
+        prompt("Copy errand details:", plainText);
+        isPromptOpen = false;
       }
     }
 
-    /**
-     * Fallback clipboard copy using document.execCommand('copy').
-     */
-    function fallbackCopyToClipboard(text) {
-      try {
-        const textarea = document.createElement("textarea");
-        textarea.value = text;
-        textarea.setAttribute("readonly", "");
-        textarea.style.position = "fixed";
-        textarea.style.opacity = "0";
-        document.body.appendChild(textarea);
-        textarea.select();
-        const ok = document.execCommand("copy");
-        document.body.removeChild(textarea);
-        if (ok) {
-          showNotice("Errand details copied.");
-        } else {
-          showNotice("Copy is restricted in this browser frame.", true);
-        }
-      } catch (err) {
-        console.warn("Clipboard fallback error:", err);
-        showNotice("Copy is restricted in this browser frame.", true);
-      }
-    }
-
-    /**
-     * Deletes a single errand by ID from local storage and Supabase.
-     */
     async function deleteErrand(id) {
       errands = errands.filter(item => item.id !== id);
-      saveLocalErrands(errands);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(errands));
       renderErrands();
 
       if (hasSupabaseConfig()) {
         isSyncing = true;
         try {
-          const res = await fetch(`${TABLE_ENDPOINT}?id=eq.${encodeURIComponent(id)}`, {
+          await fetch(`${TABLE_ENDPOINT}?id=eq.${id}`, {
             method: "DELETE",
             headers: sbHeaders({ "Prefer": "return=minimal" })
           });
-          if (!res.ok) throw new Error(`Supabase DELETE failed (${res.status})`);
-          setSyncStatus("Live Sync", "live");
-        } catch (err) {
-          console.warn("Failed to delete errand from Supabase:", err);
-          setSyncStatus("Local Mode", "offline");
-          showNotice("Removed locally; cloud sync pending.");
         } finally {
           isSyncing = false;
         }
       }
     }
 
-    /**
-     * Updates Open Errands count and Open Offers KES sum.
-     */
     function renderStats() {
-      const openItems = errands.filter(item => item.status === "Open");
-      const totalKes = openItems.reduce((acc, item) => acc + Number(item.fee || 0), 0);
+      const openErrands = errands.filter(item => item.status === "Open");
+      const totalCollectKes = openErrands.reduce((sum, item) => {
+        const riderFee = Number(item.fee || 0);
+        const platformFee = Number(item.platform_fee ?? 40);
+        return sum + riderFee + platformFee;
+      }, 0);
 
-      const countEl = document.getElementById("open-count");
-      const totalEl = document.getElementById("open-total");
-      if (countEl) countEl.textContent = String(openItems.length);
-      if (totalEl) totalEl.textContent = `KES ${totalKes.toLocaleString()}`;
+      const activeOrOpen = errands.filter(item => item.status !== "Completed");
+      const estCommission = activeOrOpen.reduce((sum, item) => {
+        return sum + Number(item.platform_fee ?? 40);
+      }, 0);
+
+      document.getElementById("open-count").textContent = openErrands.length;
+      document.getElementById("open-total").textContent = `KES ${totalCollectKes.toLocaleString()}`;
+      document.getElementById("commission-total").textContent = `KES ${estCommission.toLocaleString()}`;
     }
 
-    /**
-     * Renders errand cards based on selected coastal zone and status filters.
-     */
     function renderErrands() {
       renderStats();
 
-      const zoneSelect = document.getElementById("filter-zone");
-      const statusSelect = document.getElementById("filter-status");
-      const listEl = document.getElementById("errand-list");
-
-      const selectedZone = zoneSelect ? zoneSelect.value : "ALL";
-      const selectedStatus = statusSelect ? statusSelect.value : "ALL";
+      const selectedZone = document.getElementById("filter-zone").value;
+      const selectedStatus = document.getElementById("filter-status").value;
 
       const filtered = errands.filter(item => {
-        const matchesZone = selectedZone === "ALL" || item.zone === selectedZone;
-        const matchesStatus = selectedStatus === "ALL" || item.status === selectedStatus;
-        return matchesZone && matchesStatus;
+        const zoneMatch = selectedZone === "ALL" || item.zone === selectedZone;
+        const statusMatch = selectedStatus === "ALL" || item.status === selectedStatus;
+        return zoneMatch && statusMatch;
       });
 
-      if (!listEl) return;
-
+      const list = document.getElementById("errand-list");
       if (filtered.length === 0) {
-        listEl.innerHTML = `<div class="empty-state">No errands match this filter.</div>`;
+        list.innerHTML = `<p style="color:#64748b; font-size:14px;">No errands match this filter.</p>`;
         return;
       }
 
-      listEl.innerHTML = filtered.map(item => {
-        const nextActionLabel =
+      list.innerHTML = filtered.map(item => {
+        const riderFee = Number(item.fee || 0);
+        const platformFee = Number(item.platform_fee ?? 40);
+        const totalPay = riderFee + platformFee;
+        const dialPhone = normalizePhone(item.rider_phone);
+
+        const nextLabel =
           item.status === "Open"
             ? "Accept"
             : item.status === "Accepted"
             ? "Mark Done"
             : "Reopen";
 
-        const statusClass =
+        const stateClass =
           item.status === "Completed"
             ? "completed"
             : item.status === "Accepted"
@@ -1229,51 +860,49 @@
             : "";
 
         return `
-          <article class="errand-card ${statusClass}">
-            <span class="badge">${escapeHtml(item.zone)}</span>
-            <span class="status-badge">${escapeHtml(item.status)}</span>
-            <p class="task-text">${escapeHtml(item.task)}</p>
-            ${item.route ? `<p class="meta-note">📍 ${escapeHtml(item.route)}</p>` : ""}
-            <small class="fee-text">Offer: <strong>KES ${Number(item.fee || 0).toLocaleString()}</strong></small>
-            ${item.rider ? `<p class="meta-note">🚴 Rider: <strong>${escapeHtml(item.rider)}</strong></p>` : ""}
+          <div class="errand-card ${stateClass}">
+            <span class="badge">${item.zone}</span>
+            <span class="status-badge">${item.status}</span>
+            <p style="margin: 8px 0 4px;"><strong>${item.task}</strong></p>
+            ${item.route ? `<p class="meta-note">📍 ${item.route}</p>` : ""}
+            <p class="money-line">
+              Total: <strong>KES ${totalPay.toLocaleString()}</strong>
+              <span style="color:#64748b;">(Rider: KES ${riderFee.toLocaleString()} + Your Fee: KES ${platformFee.toLocaleString()})</span>
+            </p>
+            ${
+              item.rider || item.rider_phone
+                ? `<p class="meta-note">🚴 Rider: <strong>${item.rider || "Assigned"}</strong>${item.rider_phone ? ` • 📞 ${item.rider_phone}` : ""}</p>`
+                : ""
+            }
             <div class="actions">
-              <button type="button" class="action-btn accept-btn" onclick="cycleStatus(${item.id})">${nextActionLabel}</button>
-              <button type="button" class="action-btn wa-btn" onclick="shareWhatsApp(${item.id})">WhatsApp</button>
-              <button type="button" class="action-btn copy-btn" onclick="copyErrand(${item.id})">Copy</button>
-              <button type="button" class="action-btn icon-btn" title="Edit errand" aria-label="Edit errand" onclick="editErrand(${item.id})">✎</button>
-              <button type="button" class="action-btn icon-btn" title="Delete errand" aria-label="Delete errand" onclick="deleteErrand(${item.id})">✕</button>
+              <button class="action-btn accept-btn" onclick="cycleStatus(${item.id})">${nextLabel}</button>
+              <button class="action-btn wa-btn" onclick="shareWhatsApp(${item.id})">${dialPhone ? "WhatsApp Rider" : "WhatsApp"}</button>
+              ${dialPhone ? `<a class="action-btn call-btn" href="tel:+${dialPhone}">Call</a>` : ""}
+              <button class="action-btn copy-btn" onclick="copyErrand(${item.id})">Copy</button>
+              <button class="action-btn icon-btn" onclick="editErrand(${item.id})">✎</button>
+              <button class="action-btn icon-btn" onclick="deleteErrand(${item.id})">✕</button>
             </div>
-          </article>
+          </div>
         `;
       }).join("");
     }
 
-    /**
-     * Configures 8-second auto-refresh polling and visibility change sync.
-     */
     function startAutoRefresh() {
       if (refreshTimer) clearInterval(refreshTimer);
-
       refreshTimer = setInterval(() => {
         fetchErrands({ background: true });
       }, AUTO_REFRESH_MS);
 
       document.addEventListener("visibilitychange", () => {
-        if (!document.hidden && !isDialogActive && !isInputFocused()) {
-          setSyncStatus("Live Sync", "live");
+        if (!document.hidden) {
           fetchErrands({ background: true });
-        } else if (document.hidden) {
-          setSyncStatus("Paused", "paused");
         }
       });
     }
 
-    // Initialize app on DOM load
-    window.addEventListener("DOMContentLoaded", () => {
-      renderErrands();
-      fetchErrands({ background: false });
-      startAutoRefresh();
-    });
+    updateFeePreview();
+    fetchErrands({ background: false });
+    startAutoRefresh();
   </script>
 </body>
 </html>
