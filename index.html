@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d9488" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Pwani Errands</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f7f7;
+      margin: 0;
+      padding: 16px;
+      color: #1e293b;
+    }
+    .app-container {
+      max-width: 480px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 14px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    }
+    h1 {
+      color: #0d9488;
+      margin: 0 0 4px;
+      font-size: 24px;
+    }
+    .subtitle {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: #475569;
+    }
+    label {
+      display: block;
+      margin-top: 12px;
+      font-weight: bold;
+      font-size: 13px;
+    }
+    select, input, textarea, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 15px;
+      box-sizing: border-box;
+    }
+    .primary-btn {
+      background-color: #0d9488;
+      color: white;
+      border: none;
+      font-weight: bold;
+      margin-top: 16px;
+      cursor: pointer;
+    }
+    .primary-btn:hover {
+      background-color: #0f766e;
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .clear-btn {
+      width: auto;
+      margin-top: 0;
+      padding: 6px 10px;
+      font-size: 12px;
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+      cursor: pointer;
+    }
+    .stats-bar {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .stat-box {
+      flex: 1;
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+    }
+    .stat-value {
+      font-size: 18px;
+      font-weight: bold;
+      color: #0f766e;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: #475569;
+    }
+    .filters {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .filters select {
+      margin-top: 0;
+      font-size: 14px;
+      padding: 8px;
+    }
+    .errand-card {
+      background: #f8fafc;
+      border-left: 4px solid #0d9488;
+      padding: 12px;
+      margin-top: 12px;
+      border-radius: 8px;
+    }
+    .errand-card.accepted {
+      border-left-color: #0284c7;
+    }
+    .errand-card.completed {
+      opacity: 0.72;
+      border-left-color: #64748b;
+    }
+    .badge {
+      display: inline-block;
+      background: #ccfbf1;
+      color: #0f766e;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-right: 6px;
+    }
+    .status-badge {
+      display: inline-block;
+      background: #e2e8f0;
+      color: #334155;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+    .meta-note {
+      font-size: 13px;
+      color: #475569;
+      margin: 4px 0;
+    }
+    .actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .action-btn {
+      width: auto;
+      flex: 1;
+      padding: 7px 8px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-top: 0;
+      cursor: pointer;
+      border: none;
+      border-radius: 6px;
+    }
+    .accept-btn {
+      background-color: #0284c7;
+      color: #ffffff;
+    }
+    .wa-btn {
+      background-color: #16a34a;
+      color: #ffffff;
+    }
+    .copy-btn {
+      background-color: #f59e0b;
+      color: #ffffff;
+    }
+    .icon-btn {
+      background-color: #e2e8f0;
+      color: #334155;
+      flex: 0;
+      padding: 7px 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    <h1>🌴 Pwani Errands</h1>
+    <p class="subtitle">Post and dispatch quick errands along the Coast.</p>
+
+    <label for="zone">Coastal Area / Zone</label>
+    <select id="zone">
+      <option value="Diani / Ukunda">Diani / Ukunda</option>
+      <option value="Likoni">Likoni</option>
+      <option value="Mombasa CBD">Mombasa CBD</option>
+      <option value="Nyali / Bamburi">Nyali / Bamburi</option>
+      <option value="Mtwapa">Mtwapa</option>
+      <option value="Kilifi">Kilifi</option>
+      <option value="Malindi">Malindi</option>
+    </select>
+
+    <label for="task">What do you need done?</label>
+    <textarea id="task" rows="2" placeholder="e.g., Pick up parcel from stage and drop at residence"></textarea>
+
+    <label for="route">Pickup / Drop-off or Landmark (Optional)</label>
+    <input type="text" id="route" placeholder="e.g., Rubis stage to Ukunda main road" />
+
+    <label for="fee">Errand Fee (KES)</label>
+    <input type="number" id="fee" placeholder="e.g., 250" />
+
+    <button class="primary-btn" onclick="postErrand()">Post Errand</button>
+
+    <hr style="margin: 22px 0; border: none; border-top: 1px solid #e2e8f0;" />
+
+    <div class="section-header">
+      <h3 style="margin: 0;">Active Errands</h3>
+      <button class="clear-btn" onclick="clearCompleted()">Clear Done</button>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat-box">
+        <div class="stat-value" id="open-count">0</div>
+        <div class="stat-label">Open Errands</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value" id="open-total">KES 0</div>
+        <div class="stat-label">Open Offers</div>
+      </div>
+    </div>
+
+    <div class="filters">
+      <select id="filter-zone" onchange="renderErrands()">
+        <option value="ALL">All Zones</option>
+        <option value="Diani / Ukunda">Diani / Ukunda</option>
+        <option value="Likoni">Likoni</option>
+        <option value="Mombasa CBD">Mombasa CBD</option>
+        <option value="Nyali / Bamburi">Nyali / Bamburi</option>
+        <option value="Mtwapa">Mtwapa</option>
+        <option value="Kilifi">Kilifi</option>
+        <option value="Malindi">Malindi</option>
+      </select>
+
+      <select id="filter-status" onchange="renderErrands()">
+        <option value="ALL">All Statuses</option>
+        <option value="Open">Open</option>
+        <option value="Accepted">Accepted</option>
+        <option value="Completed">Completed</option>
+      </select>
+    </div>
+
+    <div id="errand-list"></div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "pwani_errands_v1";
+    let errands = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+
+    function saveAndRender() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(errands));
+      renderErrands();
+    }
+
+    function postErrand() {
+      const zone = document.getElementById("zone").value;
+      const task = document.getElementById("task").value.trim();
+      const route = document.getElementById("route").value.trim();
+      const fee = document.getElementById("fee").value.trim();
+
+      if (!task || !fee) {
+        alert("Please enter both the errand details and the fee.");
+        return;
+      }
+
+      errands.unshift({
+        id: Date.now(),
+        zone,
+        task,
+        route,
+        fee: Number(fee),
+        status: "Open",
+        rider: ""
+      });
+
+      saveAndRender();
+
+      document.getElementById("task").value = "";
+      document.getElementById("route").value = "";
+      document.getElementById("fee").value = "";
+    }
+
+    function cycleStatus(id) {
+      const order = ["Open", "Accepted", "Completed"];
+      errands = errands.map(item => {
+        if (item.id !== id) return item;
+        const nextIndex = (order.indexOf(item.status) + 1) % order.length;
+        const nextStatus = order[nextIndex];
+        let rider = item.rider || "";
+
+        if (nextStatus === "Accepted" && !rider) {
+          const entered = prompt("Enter rider/runner name (optional):");
+          rider = entered ? entered.trim() : "";
+        }
+
+        return { ...item, status: nextStatus, rider };
+      });
+      saveAndRender();
+    }
+
+    function editErrand(id) {
+      const item = errands.find(e => e.id === id);
+      if (!item) return;
+
+      const newTask = prompt("Edit errand description:", item.task);
+      if (newTask === null) return;
+
+      const newRoute = prompt("Edit pickup/drop-off landmark:", item.route || "");
+      if (newRoute === null) return;
+
+      const newFee = prompt("Edit fee (KES):", item.fee);
+      if (newFee === null || isNaN(Number(newFee)) || Number(newFee) <= 0) return;
+
+      errands = errands.map(e =>
+        e.id === id
+          ? { ...e, task: newTask.trim() || e.task, route: newRoute.trim(), fee: Number(newFee) }
+          : e
+      );
+      saveAndRender();
+    }
+
+    function clearCompleted() {
+      const hasDone = errands.some(item => item.status === "Completed");
+      if (!hasDone) {
+        alert("No completed errands to clear.");
+        return;
+      }
+      if (confirm("Clear all completed errands?")) {
+        errands = errands.filter(item => item.status !== "Completed");
+        saveAndRender();
+      }
+    }
+
+    function formatErrandText(item) {
+      let lines = [
+        `🌴 *Pwani Errands*`,
+        `*Zone:* ${item.zone}`,
+        `*Task:* ${item.task}`
+      ];
+      if (item.route) lines.push(`*Route/Landmark:* ${item.route}`);
+      lines.push(`*Offer:* KES ${Number(item.fee).toLocaleString()}`);
+      lines.push(`*Status:* ${item.status}`);
+      if (item.rider) lines.push(`*Rider:* ${item.rider}`);
+      return lines.join("\n");
+    }
+
+    function shareWhatsApp(id) {
+      const item = errands.find(e => e.id === id);
+      if (!item) return;
+      const url = `https://wa.me/?text=${encodeURIComponent(formatErrandText(item))}`;
+      window.open(url, "_blank");
+    }
+
+    function copyErrand(id) {
+      const item = errands.find(e => e.id === id);
+      if (!item) return;
+      const plainText = formatErrandText(item).replace(/\*/g, "");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(plainText).then(() => {
+          alert("Errand details copied!");
+        }).catch(() => {
+          prompt("Copy errand details:", plainText);
+        });
+      } else {
+        prompt("Copy errand details:", plainText);
+      }
+    }
+
+    function deleteErrand(id) {
+      errands = errands.filter(item => item.id !== id);
+      saveAndRender();
+    }
+
+    function renderStats() {
+      const openErrands = errands.filter(item => item.status === "Open");
+      const totalKes = openErrands.reduce((sum, item) => sum + Number(item.fee || 0), 0);
+
+      document.getElementById("open-count").textContent = openErrands.length;
+      document.getElementById("open-total").textContent = `KES ${totalKes.toLocaleString()}`;
+    }
+
+    function renderErrands() {
+      renderStats();
+
+      const selectedZone = document.getElementById("filter-zone").value;
+      const selectedStatus = document.getElementById("filter-status").value;
+
+      const filtered = errands.filter(item => {
+        const zoneMatch = selectedZone === "ALL" || item.zone === selectedZone;
+        const statusMatch = selectedStatus === "ALL" || item.status === selectedStatus;
+        return zoneMatch && statusMatch;
+      });
+
+      const list = document.getElementById("errand-list");
+      if (filtered.length === 0) {
+        list.innerHTML = `<p style="color:#64748b; font-size:14px;">No errands match this filter.</p>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(item => {
+        const nextLabel =
+          item.status === "Open"
+            ? "Accept"
+            : item.status === "Accepted"
+            ? "Mark Done"
+            : "Reopen";
+
+        const stateClass =
+          item.status === "Completed"
+            ? "completed"
+            : item.status === "Accepted"
+            ? "accepted"
+            : "";
+
+        return `
+          <div class="errand-card ${stateClass}">
+            <span class="badge">${item.zone}</span>
+            <span class="status-badge">${item.status}</span>
+            <p style="margin: 8px 0 4px;"><strong>${item.task}</strong></p>
+            ${item.route ? `<p class="meta-note">📍 ${item.route}</p>` : ""}
+            <small>Offer: <strong>KES ${Number(item.fee).toLocaleString()}</strong></small>
+            ${item.rider ? `<p class="meta-note">🚴 Rider: <strong>${item.rider}</strong></p>` : ""}
+            <div class="actions">
+              <button class="action-btn accept-btn" onclick="cycleStatus(${item.id})">${nextLabel}</button>
+              <button class="action-btn wa-btn" onclick="shareWhatsApp(${item.id})">WhatsApp</button>
+              <button class="action-btn copy-btn" onclick="copyErrand(${item.id})">Copy</button>
+              <button class="action-btn icon-btn" onclick="editErrand(${item.id})">✎</button>
+              <button class="action-btn icon-btn" onclick="deleteErrand(${item.id})">✕</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    renderErrands();
+  </script>
+
+</body>
+</html>
